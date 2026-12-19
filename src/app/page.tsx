@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Sparkles,
   TrendingUp,
+  CreditCard,
 } from "lucide-react";
 import { getGuidesByTool } from "@/data/seoPages";
 
@@ -14,6 +15,7 @@ export default function HomePage() {
   const medicalGuides = getGuidesByTool("medical");
   const leaseGuides = getGuidesByTool("lease");
   const taxGuides = getGuidesByTool("tax");
+  const creditGuides = getGuidesByTool("credit");
 
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-20">
@@ -32,9 +34,18 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* 3 Flagship SEO Tools */}
-      <section className="grid md:grid-cols-3 gap-6">
+      {/* 4 Flagship SEO Tools */}
+      <section className="grid md:grid-cols-2 gap-6">
         {[
+          {
+            href: "/credit-repair-diy",
+            icon: CreditCard,
+            badge: "Free DIY + $149 Assisted",
+            title: "DIY Credit Repair & Dispute Generator",
+            desc: "Flag medical debt under $500, duplicate collections, late payments & unauthorized inquiries—generate FCRA/FDCPA letters free or add 1-on-1 guided assistance.",
+            cta: "Start DIY Credit Scan",
+            guides: creditGuides,
+          },
           {
             href: "/medical-bill-auditor",
             icon: HeartPulse,
@@ -145,7 +156,7 @@ export default function HomePage() {
           State, County &amp; Document-Specific Checkers
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {[...medicalGuides, ...leaseGuides, ...taxGuides].map((g) => (
+          {[...creditGuides, ...medicalGuides, ...leaseGuides, ...taxGuides].map((g) => (
             <Link
               key={`${g.basePath}-${g.slug}`}
               href={`${g.basePath}/${g.slug}`}

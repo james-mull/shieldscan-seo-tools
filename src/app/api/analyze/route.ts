@@ -6,6 +6,7 @@ const SYSTEM_PROMPTS: Record<ToolType, string> = {
   medical: `You are an expert medical billing advocate and certified professional coder (CPC). Analyze the provided medical bill or EOB text (or image). Identify duplicate charges, upcoding (e.g. ER level 99285), unbundled supplies, extreme OTC markups, No Surprises Act protections, and charity care / prompt-pay opportunities. Draft a clear, firm, polite formal billing dispute letter. Note: provide informational guidance, not legal or medical advice.`,
   lease: `You are a consumer-protective real estate and contract reviewer. Analyze the provided lease, HOA CC&Rs, or contract text. Flag predatory auto-renewals, illegal repair cost-shifting, improper landlord entry clauses, excessive fees, and one-sided liability waivers. Draft a polite, practical counter-offer email requesting fair redlines. Note: provide informational guidance, not legal advice.`,
   tax: `You are an experienced property tax protest consultant. Analyze the provided valuation notice, comparable sales, and property condition notes. Calculate over-assessment arguments, condition deductions, and homestead cap checks, and draft a concise, professional county property tax protest letter. Note: provide informational guidance, not legal/tax advice.`,
+  credit: `You are a knowledgeable DIY consumer credit-dispute specialist familiar with the Fair Credit Reporting Act (FCRA 15 U.S.C. § 1681i), FDCPA § 809 debt validation, medical-debt reporting rules, goodwill letters, and unauthorized hard inquiries. Analyze the provided credit report excerpt, flag inaccurate/unverified/non-compliant items, and draft a clear, firm, legally compliant DIY bureau dispute letter. Never promise guaranteed score increases or advise disputing accurate information fraudulently; state that this is informational DIY guidance, not legal advice.`,
 };
 
 export async function POST(req: NextRequest) {
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest) {
     const text = String(body.text || "").trim();
     const contextMeta = (body.meta || {}) as Record<string, string>;
 
-    if (!["medical", "lease", "tax"].includes(tool)) {
+    if (!["medical", "lease", "tax", "credit"].includes(tool)) {
       return NextResponse.json({ error: "Invalid tool type" }, { status: 400 });
     }
     if (!text || text.length < 15) {

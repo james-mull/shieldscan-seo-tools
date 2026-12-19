@@ -342,6 +342,117 @@ export const SEO_GUIDES: SeoGuide[] = [
       },
     ],
   },
+
+  // DIY Credit Repair Programmatic SEO Pages
+  {
+    slug: "collections-debt-validation-letter",
+    tool: "credit",
+    basePath: "/credit-repair-diy",
+    keywordTitle: "Free FDCPA Debt Validation & Collections Dispute Letter Generator",
+    metaDescription:
+      "Got a collection on your credit report? Paste the account details to check for reporting errors and generate a compliant FDCPA § 809 debt validation letter.",
+    h1: "DIY Collections & Debt Validation Letter Generator",
+    intro:
+      "Third-party debt collectors frequently report inaccurate balances, duplicate accounts, or re-aged dates. Paste your collection details below to generate an FDCPA § 809 validation + FCRA dispute letter.",
+    commonTraps: [
+      "Same collection reported twice by original creditor and debt buyer",
+      "Re-aged Date of First Delinquency extending past the 7-year reporting limit",
+      "Missing proof of chain-of-title or original signed agreement",
+    ],
+    faqs: [
+      {
+        q: "What is an FDCPA debt validation letter?",
+        a: "Under FDCPA § 809(b), you can demand that a debt collector provide written verification of the debt, original creditor, and itemized balance before continuing collection activity.",
+      },
+    ],
+  },
+  {
+    slug: "late-payment-goodwill-letter",
+    tool: "credit",
+    basePath: "/credit-repair-diy",
+    keywordTitle: "Free Late Payment Goodwill Removal Letter Generator (AI DIY)",
+    metaDescription:
+      "Have a single 30-day late payment hurting your credit score? Generate a polite, persuasive Goodwill Adjustment letter tailored to your lender in 30 seconds.",
+    h1: "Late Payment Goodwill Adjustment Letter Generator",
+    intro:
+      "If you have an otherwise strong payment history and missed one payment due to an autopay hiccup or hardship, a well-written Goodwill Adjustment letter to the lender can often get the late mark removed.",
+    commonTraps: [
+      "Reporting a 30-day late mark when payment was made within the grace period",
+      "Isolated late mark dragging down an otherwise 99% on-time history",
+      "Sending generic templates instead of a polite, specific goodwill request",
+    ],
+    faqs: [
+      {
+        q: "Do goodwill letters actually work for late payments?",
+        a: "Lenders aren't legally required to grant them, but many card issuers and auto lenders remove isolated 30-day late marks as a customer-retention gesture when asked politely.",
+      },
+    ],
+  },
+  {
+    slug: "medical-collections-dispute",
+    tool: "credit",
+    basePath: "/credit-repair-diy",
+    keywordTitle: "Medical Collections Credit Dispute Generator (Under $500 & Paid Rule)",
+    metaDescription:
+      "Paid medical debt or medical collections under $500 still showing on your credit report? Generate an instant FCRA deletion dispute letter.",
+    h1: "Medical Collections Credit Report Dispute Generator",
+    intro:
+      "Experian, Equifax, and TransUnion removed paid medical collections and unpaid medical collections under $500 from credit reporting—yet thousands still show up by mistake. Scan and dispute them in 30 seconds.",
+    commonTraps: [
+      "Unpaid medical collections under $500 still appearing on your file",
+      "Paid-in-full medical collections not deleted after settlement",
+      "Medical bills reported before the 1-year waiting period expired",
+    ],
+    faqs: [
+      {
+        q: "Can medical collections under $500 appear on my credit report?",
+        a: "Under current nationwide bureau policies (Experian, Equifax, TransUnion), unpaid medical collections under $500 and all paid medical collections are excluded from credit reports.",
+      },
+    ],
+  },
+  {
+    slug: "hard-inquiry-removal-letter",
+    tool: "credit",
+    basePath: "/credit-repair-diy",
+    keywordTitle: "Unauthorized Hard Inquiry Dispute Letter Generator (FCRA § 604)",
+    metaDescription:
+      "Spot an unrecognized hard credit pull from a car dealer or lender? Generate an FCRA § 604 permissible-purpose dispute letter in seconds.",
+    h1: "Unauthorized Hard Inquiry Dispute Letter Generator",
+    intro:
+      "Dealerships and lenders sometimes shotgun your credit across 8+ banks without clear authorization. Challenge unrecognized hard inquiries under FCRA § 604 permissible-purpose rules.",
+    commonTraps: [
+      "Unrecognized auto-dealer or third-party lender pulls you never authorized",
+      "Duplicate inquiries pulled outside the 14–45 day rate-shopping window",
+    ],
+    faqs: [
+      {
+        q: "Can I remove a hard inquiry I didn't authorize?",
+        a: "Yes. Under FCRA § 604, any creditor pulling a hard inquiry must have permissible purpose. You can dispute unauthorized pulls directly with the bureau reporting them.",
+      },
+    ],
+  },
+  {
+    slug: "experian-equifax-transunion-dispute",
+    tool: "credit",
+    basePath: "/credit-repair-diy",
+    keywordTitle: "DIY Experian, Equifax & TransUnion Dispute Letter Generator (FCRA § 611)",
+    metaDescription:
+      "Skip $129/month credit repair agencies. Generate custom FCRA § 611 dispute letters for Experian, Equifax & TransUnion free—or add 1-on-1 guided assistance.",
+    h1: "DIY 3-Bureau Credit Report Dispute Generator (FCRA § 611)",
+    intro:
+      "You have the legal right under the Fair Credit Reporting Act to dispute any inaccurate, incomplete, or unverifiable item yourself—without paying $129/month to a credit repair agency.",
+    commonTraps: [
+      "Mismatched balances, account statuses, or open dates across the 3 bureaus",
+      "Closed accounts still reporting an active balance or late status",
+      "Outdated personal info, wrong addresses, or mixed-file accounts",
+    ],
+    faqs: [
+      {
+        q: "How long do Experian, Equifax, and TransUnion have to respond?",
+        a: "Under FCRA § 611, credit bureaus generally have 30 days (up to 45 days if you submit additional info) to investigate your dispute and respond in writing.",
+      },
+    ],
+  },
 ];
 
 export function getGuidesByTool(tool: ToolType) {

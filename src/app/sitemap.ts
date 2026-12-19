@@ -9,6 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
     {
+      url: `${BASE_URL}/credit-repair-diy`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.98,
+    },
+    {
       url: `${BASE_URL}/medical-bill-auditor`,
       lastModified: now,
       changeFrequency: "weekly",

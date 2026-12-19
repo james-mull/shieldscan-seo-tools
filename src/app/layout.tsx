@@ -26,6 +26,9 @@ export default function RootLayout({
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <span>© {new Date().getFullYear()} ShieldScan AI — Informational AI Audit Tools</span>
             <div className="flex flex-wrap items-center gap-4">
+              <Link href="/credit-repair-diy" className="hover:text-amber-300 transition">
+                DIY Credit Repair
+              </Link>
               <Link href="/medical-bill-auditor" className="hover:text-zinc-300 transition">
                 Medical Bill Auditor
               </Link>

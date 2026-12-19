@@ -14,12 +14,18 @@ export function SiteHeader() {
               ShieldScan AI
             </div>
             <div className="text-[11px] text-zinc-400">
-              Free Bill, Lease &amp; Tax Auditors
+              Free Credit, Bill, Lease &amp; Tax Auditors
             </div>
           </div>
         </Link>
 
         <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+          <Link
+            href="/credit-repair-diy"
+            className="text-amber-300 hover:text-amber-200 transition font-bold"
+          >
+            DIY Credit Repair
+          </Link>
           <Link
             href="/medical-bill-auditor"
             className="text-zinc-300 hover:text-emerald-400 transition font-medium"
@@ -28,13 +34,13 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/lease-red-flag-scanner"
-            className="text-zinc-300 hover:text-emerald-400 transition font-medium"
+            className="hidden sm:inline text-zinc-300 hover:text-emerald-400 transition font-medium"
           >
             Lease &amp; Contracts
           </Link>
           <Link
             href="/property-tax-appeal"
-            className="text-zinc-300 hover:text-emerald-400 transition font-medium"
+            className="hidden sm:inline text-zinc-300 hover:text-emerald-400 transition font-medium"
           >
             Property Tax
           </Link>

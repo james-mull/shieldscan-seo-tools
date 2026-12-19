@@ -1,4 +1,4 @@
-export type ToolType = "medical" | "lease" | "tax";
+export type ToolType = "medical" | "lease" | "tax" | "credit";
 
 export interface Finding {
   severity: "high" | "medium" | "low";
@@ -67,6 +67,23 @@ Nearby Recent Sales (Comps):
 - 4428 Mesa Ridge Dr (2,180 sq ft, renovated): Sold $395,000
 - 4305 Canyon View Ct (2,100 sq ft, similar condition): Sold $378,000
 - 4510 Mesa Ridge Dr (2,220 sq ft, updated): Sold $402,000`,
+  },
+  credit: {
+    label: "Sample 3-Bureau Credit Report Items",
+    text: `CREDIT REPORT NEGATIVE ITEMS EXCERPT (EXPERIAN / EQUIFAX / TRANSUNION)
+
+1. MIDLAND CREDIT MANAGEMENT — Collection Account #448291
+   Original Creditor: Regional Medical Group | Balance: $410 | Opened: 08/2024 | Status: Open Collection
+   Note: Paid medical balance under $500 still reporting as unpaid.
+
+2. PORTFOLIO RECOVERY ASSOC — Collection Account #991042
+   Original Creditor: Capital Retail Card | Balance: $1,280 | Date of First Delinquency: 03/2019
+   Note: Account appears twice with two different dates of last activity across Equifax & Experian.
+
+3. AUTO FINANCE CORP — Installment Loan #7721
+   Status: Current | 1x 30-Day Late Payment reported 05/2025 (only late payment in 4 years of on-time history).
+
+4. UNAUTHORIZED HARD INQUIRY — "XYZ AUTO DEALER GROUP" on 09/12/2026 (never applied with this dealer).`,
   },
 };
 
@@ -227,6 +244,86 @@ Best,
         "Send the polite redline email before paying any non-refundable holding deposit.",
         "Take timestamped move-in photos/video of every room and appliance.",
         "Save all signed addenda in PDF format alongside your payment receipts.",
+      ],
+    };
+  }
+
+  if (tool === "credit") {
+    const findings: Finding[] = [];
+    if (lower.includes("medical") || lower.includes("410") || lower.includes("under $500")) {
+      findings.push({
+        severity: "high",
+        title: "Medical Collection Eligible for Removal (Under $500 / Paid Rule)",
+        explanation:
+          "Under Equifax, Experian, and TransUnion reporting policies, paid medical collections and unpaid medical collections under $500 should not appear on consumer credit reports.",
+        estimatedSavings: "+25 to +55 pt potential impact",
+        action: "Send an FCRA § 611 bureau dispute citing medical-debt reporting rules and request immediate deletion.",
+      });
+    }
+    if (lower.includes("collection") || lower.includes("duplicate") || lower.includes("2019")) {
+      findings.push({
+        severity: "high",
+        title: "Duplicate / Inconsistent Collection & Near-7-Year Reporting Limit",
+        explanation:
+          "Collections reporting conflicting dates of first delinquency (re-aging) or appearing twice violate FCRA accuracy standards—and accounts past 7 years from first delinquency must be deleted.",
+        estimatedSavings: "+30 to +70 pt potential impact",
+        action: "Demand formal debt validation under FDCPA § 809(b) and dispute inconsistent dates with each bureau.",
+      });
+    }
+    if (lower.includes("late") || lower.includes("30-day")) {
+      findings.push({
+        severity: "medium",
+        title: "Isolated Late Payment — Goodwill Adjustment Candidate",
+        explanation:
+          "A single 30-day late mark on an otherwise spotless multi-year payment history is a prime candidate for a polite Goodwill Adjustment letter directly to the lender's executive office.",
+        estimatedSavings: "+15 to +40 pt potential impact",
+        action: "Send a concise Goodwill Adjustment request highlighting your long on-time history.",
+      });
+    }
+    if (lower.includes("inquiry") || findings.length < 3) {
+      findings.push({
+        severity: "medium",
+        title: "Unauthorized Hard Inquiry Challenge (FCRA § 604)",
+        explanation:
+          "Lenders must have permissible purpose and your authorization to pull a hard credit inquiry. Unrecognized inquiries can be disputed directly with the reporting bureau.",
+        estimatedSavings: "+5 to +15 pt potential impact",
+        action: "Dispute the unauthorized inquiry under FCRA § 604 and request proof of signed permissible purpose.",
+      });
+    }
+
+    return {
+      mode: "instant-preview",
+      summary:
+        "We identified multiple high-priority disputable items under FCRA/FDCPA guidelines—including medical collection rules, inconsistent collection reporting, and goodwill/inquiry opportunities.",
+      scoreLabel: "Dispute Opportunity",
+      scoreValue: "High (86/100)",
+      estimatedImpact: "3–4 disputable items flagged",
+      findings,
+      lockedPreviewTitle: "FCRA § 611 Bureau Dispute + FDCPA Debt Validation Letter",
+      disputeDocument: `Date: ${new Date().toLocaleDateString()}
+To: Experian / Equifax / TransUnion — Consumer Dispute Department
+From: [Your Full Name], [Your Current Address], [DOB], [Last 4 of SSN]
+
+Re: Formal Dispute of Inaccurate & Unverified Credit Report Items (FCRA § 611 / 15 U.S.C. § 1681i)
+
+To Whom It May Concern,
+
+Under the Fair Credit Reporting Act (15 U.S.C. § 1681i), I am formally disputing the following inaccurate, unverified, or non-compliant items currently appearing on my credit file. Please conduct a reasonable reinvestigation within 30 days and delete any item that cannot be fully verified with original documentation:
+
+1. Medical Collection Item: This account is paid and/or under the $500 medical-collection reporting threshold and must be removed immediately.
+2. Collection Account (Inconsistent / Duplicate Reporting): The reported dates and balance details are inconsistent across bureaus. Please verify the exact Date of First Delinquency and original signed contract, or delete immediately.
+3. Unauthorized Hard Inquiry: I did not authorize this credit pull under FCRA § 604 (permissible purpose). Please provide written proof of authorization or remove this inquiry.
+
+Please send written confirmation of the reinvestigation results and an updated copy of my credit report within 30 days.
+
+Sincerely,
+[Your Signature]
+[Your Full Name]
+Enclosures: Copy of Government Photo ID, Proof of Current Address (Utility Bill)`,
+      nextSteps: [
+        "Pull your free official 3-bureau reports at AnnualCreditReport.com to confirm exact account numbers.",
+        "Attach a copy of your driver's license + recent utility bill and mail via USPS Certified Mail (Return Receipt).",
+        "Track the 30-day statutory bureau response window—or upgrade to Guided 1-on-1 Assistance if you want us to review your full 3-bureau report and sequence Rounds 1–3 with you.",
       ],
     };
   }
