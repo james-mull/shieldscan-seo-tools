@@ -1,7 +1,30 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Sparkles, UserCheck, ShieldCheck, Send } from "lucide-react";
+import { CheckCircle2, Sparkles, UserCheck, ShieldCheck, Send, Mail } from "lucide-react";
+
+const BUREAUS = [
+  {
+    name: "Experian Dispute Dept.",
+    address: "P.O. Box 4500, Allen, TX 75013",
+  },
+  {
+    name: "Equifax Information Services",
+    address: "P.O. Box 740256, Atlanta, GA 30374-0256",
+  },
+  {
+    name: "TransUnion Consumer Solutions",
+    address: "P.O. Box 2000, Chester, PA 19016",
+  },
+];
+
+const DIY_CHECKLIST = [
+  "Pull all 3 official free reports at AnnualCreditReport.com",
+  "Highlight inaccurate balances, duplicate collections, or medical debt under $500",
+  "Print & sign your custom FCRA § 611 letter (attach Photo ID + Utility Bill)",
+  "Mail via USPS Certified Mail (keep receipt to track the 30-day legal deadline)",
+  "Review bureau results on Day 35 — escalate any unverified items in Round 2",
+];
 
 export function CreditAssistUpsell() {
   const diyCheckout = process.env.NEXT_PUBLIC_STRIPE_CREDIT_DIY_URL || "";
@@ -12,6 +35,13 @@ export function CreditAssistUpsell() {
   const [contact, setContact] = useState("");
   const [goal, setGoal] = useState("Collections / Medical Debt Removal");
   const [sent, setSent] = useState(false);
+  const [checkedSteps, setCheckedSteps] = useState<number[]>([]);
+
+  function toggleStep(idx: number) {
+    setCheckedSteps((prev) =>
+      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
+    );
+  }
 
   async function handleAssistRequest(e: React.FormEvent) {
     e.preventDefault();
@@ -235,6 +265,62 @@ export function CreditAssistUpsell() {
           )}
         </div>
       )}
+
+      {/* Official 3-Bureau Mailing Addresses & Interactive 30-Day Checklist */}
+      <div className="grid md:grid-cols-2 gap-5">
+        <div className="rounded-3xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+            <Mail className="w-4 h-4" />
+            Official 3-Bureau Certified Mail Addresses
+          </div>
+          <div className="space-y-2.5">
+            {BUREAUS.map((b) => (
+              <div
+                key={b.name}
+                className="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5"
+              >
+                <div className="font-bold text-xs sm:text-sm text-white">{b.name}</div>
+                <div className="text-xs text-zinc-400 font-mono mt-0.5">{b.address}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+              Interactive DIY 30-Day Dispute Tracker
+            </span>
+            <span className="text-xs font-bold text-zinc-400">
+              {checkedSteps.length}/{DIY_CHECKLIST.length} Done
+            </span>
+          </div>
+          <div className="space-y-2">
+            {DIY_CHECKLIST.map((step, idx) => {
+              const done = checkedSteps.includes(idx);
+              return (
+                <button
+                  key={step}
+                  type="button"
+                  onClick={() => toggleStep(idx)}
+                  className={`w-full text-left flex items-start gap-2.5 p-3 rounded-xl border text-xs transition cursor-pointer ${
+                    done
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-200 line-through"
+                      : "bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-700"
+                  }`}
+                >
+                  <CheckCircle2
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      done ? "text-emerald-400" : "text-zinc-600"
+                    }`}
+                  />
+                  <span>{step}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
       {/* Consumer Rights & Compliance Notice */}
       <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-4 text-[11px] text-zinc-400 flex items-start gap-2.5 leading-relaxed">

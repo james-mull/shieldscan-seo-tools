@@ -12,6 +12,8 @@ import {
   Upload,
   Loader2,
   ShieldAlert,
+  Printer,
+  Download,
 } from "lucide-react";
 import { AnalysisResult, SAMPLE_INPUTS, ToolType } from "@/lib/analyzer";
 
@@ -92,6 +94,33 @@ export function ToolWorkbench({
     await navigator.clipboard.writeText(result.disputeDocument);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  }
+
+  function handlePrintLetter() {
+    if (!result?.disputeDocument) return;
+    const win = window.open("", "_blank", "width=760,height=920");
+    if (!win) return;
+    const safeTitle = (result.lockedPreviewTitle || "Formal Dispute Letter").replace(/</g, "&lt;");
+    const safeBody = result.disputeDocument.replace(/</g, "&lt;");
+    win.document.write(`<!doctype html><html><head><title>${safeTitle}</title>
+      <style>
+        body{font-family:Georgia, 'Times New Roman', serif;color:#111;max-width:700px;margin:48px auto;padding:0 28px;line-height:1.65;font-size:14px;}
+        pre{font-family:Georgia, 'Times New Roman', serif;white-space:pre-wrap;margin:0;}
+        @media print{body{margin:24px auto;}}
+      </style></head><body><pre>${safeBody}</pre>
+      <script>window.onload=()=>{setTimeout(()=>window.print(),250);}</script></body></html>`);
+    win.document.close();
+  }
+
+  function handleDownloadTxt() {
+    if (!result?.disputeDocument) return;
+    const blob = new Blob([result.disputeDocument], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `shieldscan-${tool}-letter.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -264,23 +293,41 @@ export function ToolWorkbench({
                 </h3>
               </div>
               {!stripeEnvUrl && (
-                <button
-                  type="button"
-                  onClick={handleCopyLetter}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      Copied Letter
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      Copy Ready-to-Send Letter
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyLetter}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy Letter
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handlePrintLetter}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition cursor-pointer"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    Print / Save PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadTxt}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs transition cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    .TXT
+                  </button>
+                </div>
               )}
             </div>
 
